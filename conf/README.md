@@ -1,20 +1,20 @@
-# Grafana CSV sample setup
+# Grafana CSVサンプル設定
 
-This folder contains the Grafana configuration and five local CSV examples. Grafana runs on its default port, `http://localhost:3000`; CSV files are read directly from disk, with no separate HTTP server.
+このフォルダーには、Grafanaの設定と5種類のローカルCSVサンプルがあります。Grafanaは既定のポート `http://localhost:3000` で起動し、CSVファイルは別のHTTPサーバーを介さずにディスクから直接読み込みます。
 
-## Start Grafana
+## Grafanaの起動
 
-Run [`start-grafana.bat`](./start-grafana.bat). It sets `GRAFANA_CSV_DIR` to this folder's `csv` directory, then starts Grafana with this installation as its home path.
+[`start-grafana.bat`](./start-grafana.bat) を実行してください。`GRAFANA_CSV_DIR` にこのフォルダー内の `csv` ディレクトリを設定し、Grafanaのインストール先をホームパスとして起動します。
 
-## CSV plugin and datasource
+## CSVプラグインとデータソース
 
-[`custom.ini`](./custom.ini) enables local-file access for the CSV datasource plugin and installs `marcusolsson-csv-datasource` version `1.0.8` synchronously before provisioning. The first installation requires internet access; after the plugin is installed, the CSV files are local.
+[`custom.ini`](./custom.ini) では、CSVデータソースプラグインによるローカルファイルの読み込みを許可し、`marcusolsson-csv-datasource` バージョン `1.0.8` をプロビジョニング前に同期的にインストールします。プラグインの初回インストールにはインターネット接続が必要です。インストール後、CSVファイルはローカルから読み込まれます。
 
-[`provisioning/datasources/csv-local.yaml`](./provisioning/datasources/csv-local.yaml) configures the datasource to use the directory supplied by `GRAFANA_CSV_DIR`.
+[`provisioning/datasources/csv-local.yaml`](./provisioning/datasources/csv-local.yaml) で、`GRAFANA_CSV_DIR` が示すディレクトリをデータソースとして設定しています。
 
-## Sample dashboard
+## サンプルダッシュボード
 
-Open **Dashboards > CSV > CSV Sample Switcher**. Use the **CSVファイル** dropdown to switch between:
+**Dashboards > CSV > CSV Sample Switcher** を開き、画面上部の **CSVファイル** メニューから次のCSVを切り替えます。
 
 - `temperature.csv`
 - `humidity.csv`
@@ -22,10 +22,10 @@ Open **Dashboards > CSV > CSV Sample Switcher**. Use the **CSVファイル** dro
 - `website_visitors.csv`
 - `sales.csv`
 
-The samples share the columns `timestamp,value`. To add a sample, put another CSV with those columns in `csv` and add its filename to the variable options in [`provisioning/dashboards/csv-sample.json`](./provisioning/dashboards/csv-sample.json).
+各サンプルは `timestamp,value` の列を使用します。サンプルを追加する場合は、同じ列構成のCSVを `csv` フォルダーに置き、ファイル名を [`provisioning/dashboards/csv-sample.json`](./provisioning/dashboards/csv-sample.json) の選択肢に追加してください。
 
-## Git scope
+## Gitの対象範囲
 
-The repository-root `.gitignore` excludes everything except `.gitignore` and this `conf` directory. `conf/defaults.ini` is kept unchanged.
+リポジトリ直下の `.gitignore` により、Gitの対象は `.gitignore` と `conf` フォルダーのみに制限されています。`conf/defaults.ini` は変更していません。
 
-The CSV datasource plugin is deprecated and its support ends on **February 1, 2027**. Configure a Git remote before pushing this repository.
+CSVデータソースプラグインは非推奨で、公式サポートは **2027年2月1日** に終了します。pushするには、Gitのリモートリポジトリを設定してください。
