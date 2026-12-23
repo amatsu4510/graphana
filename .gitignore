@@ -1,5 +1,6 @@
-# Keep the Grafana configuration directory as the only project content in Git.
+# Keep only Grafana configuration and its bootstrap script in Git.
 *
 !.gitignore
+!setup-grafana.bat
 !conf/
 !conf/**
