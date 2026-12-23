@@ -6,12 +6,12 @@
 
 1. [Grafanaのダウンロードページ](https://grafana.com/grafana/download)からWindows用ZIPをダウンロードします。この設定はGrafana `13.4.1` で確認しています。
 2. ZIPを展開します。以降の例では、Grafanaの展開先を `C:\Grafana` とします。
-3. この設定リポジトリをGrafana本体とは別の場所にcloneします。`$RepoUrl` は、このリポジトリを公開したGitリモートURLに置き換えてください。
+3. この設定リポジトリをGrafana本体とは別の場所にcloneします。
 
    ```powershell
    $GrafanaHome = 'C:\Grafana'
    $ConfigRepo = 'C:\grafana-conf'
-   $RepoUrl = 'https://github.com/<owner>/<repository>.git'
+   $RepoUrl = 'https://github.com/amatsu4510/graphana.git'
    git clone $RepoUrl $ConfigRepo
    ```
 
@@ -53,6 +53,6 @@
 
 ## Gitの対象範囲
 
-リポジトリ直下の `.gitignore` により、Gitの対象は `.gitignore` と `conf` フォルダーのみに制限されています。`conf/defaults.ini` は変更していません。
+リポジトリ直下の `.gitignore` により、Gitの対象は `.gitignore` と `conf` フォルダーのみに制限されています。`conf/defaults.ini` は変更していません。このリポジトリのremoteは `https://github.com/amatsu4510/graphana.git` です。変更をcommitした後、`git push origin main` でpushできます。
 
-CSVデータソースプラグインは非推奨で、公式サポートは **2027年2月1日** に終了します。pushするには、Gitのリモートリポジトリを設定してください。
+CSVデータソースプラグインは非推奨で、公式サポートは **2027年2月1日** に終了します。
