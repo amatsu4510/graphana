@@ -1,0 +1,127 @@
+{
+  "id": null,
+  "uid": "csv-sample",
+  "title": "CSV Sample Switcher",
+  "tags": ["csv", "sample"],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "2026-12-22T14:00:00.000Z",
+    "to": "2026-12-23T14:00:00.000Z"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "$csv_file",
+      "description": "Choose one of the local CSV samples from the csv_file dropdown.",
+      "datasource": {
+        "type": "marcusolsson-csv-datasource",
+        "uid": "csv-local"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "showPoints": "auto"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "schema": [
+            {
+              "name": "timestamp",
+              "type": "time"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            }
+          ],
+          "delimiter": ",",
+          "decimalSeparator": ".",
+          "header": true,
+          "ignoreUnknown": false,
+          "method": "GET",
+          "path": "${csv_file}",
+          "refId": "A",
+          "skipRows": 0,
+          "timezone": "UTC"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "csv_file",
+        "type": "custom",
+        "label": "CSVファイル",
+        "query": "temperature.csv,humidity.csv,cpu_usage.csv,website_visitors.csv,sales.csv",
+        "current": {
+          "selected": true,
+          "text": "temperature.csv",
+          "value": "temperature.csv"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "temperature.csv",
+            "value": "temperature.csv"
+          },
+          {
+            "selected": false,
+            "text": "humidity.csv",
+            "value": "humidity.csv"
+          },
+          {
+            "selected": false,
+            "text": "cpu_usage.csv",
+            "value": "cpu_usage.csv"
+          },
+          {
+            "selected": false,
+            "text": "website_visitors.csv",
+            "value": "website_visitors.csv"
+          },
+          {
+            "selected": false,
+            "text": "sales.csv",
+            "value": "sales.csv"
+          }
+        ],
+        "includeAll": false,
+        "multi": false,
+        "refresh": 1,
+        "skipUrlSync": false
+      }
+    ]
+  }
+}

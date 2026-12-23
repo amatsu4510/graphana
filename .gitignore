@@ -1,0 +1,5 @@
+# Keep the Grafana configuration directory as the only project content in Git.
+*
+!.gitignore
+!conf/
+!conf/**

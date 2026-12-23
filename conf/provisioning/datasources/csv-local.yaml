@@ -1,0 +1,12 @@
+apiVersion: 1
+
+datasources:
+  - name: CSV Local
+    uid: csv-local
+    type: marcusolsson-csv-datasource
+    access: proxy
+    url: "${GRAFANA_CSV_DIR}"
+    isDefault: true
+    editable: false
+    jsonData:
+      storage: local

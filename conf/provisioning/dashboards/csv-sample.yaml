@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: CSV Sample
+    orgId: 1
+    folder: CSV
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: conf/provisioning/dashboards
+      foldersFromFilesStructure: false
