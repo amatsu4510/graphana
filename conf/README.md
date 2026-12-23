@@ -2,44 +2,31 @@
 
 このフォルダーには、Grafanaの設定と5種類のローカルCSVサンプルがあります。Grafanaは既定のポート `http://localhost:3000` で起動し、CSVファイルは別のHTTPサーバーを介さずにディスクから直接読み込みます。
 
-## ダウンロードから起動まで（Windows）
+## ダウンロードから起動まで（Windows・コピー不要）
+
+GrafanaのZIPを展開したフォルダーを、そのままGitの作業ツリーとして使います。展開先は空ではないため、そこへ直接 `git clone` はできません。代わりに、そのフォルダー内でGitを初期化して、このリポジトリをremoteとして登録します。
 
 1. [Grafanaのダウンロードページ](https://grafana.com/grafana/download)からWindows用ZIPをダウンロードします。この設定はGrafana `13.4.1` で確認しています。
-2. ZIPを `C:\Grafana` に展開します。
-3. 展開先の中に、この設定リポジトリをcloneします。Grafanaの展開先は既にファイルがあるため、clone先にはその中の空のサブフォルダーを指定します。
+2. ZIPを新しいフォルダー `C:\Grafana` に展開します。
+3. PowerShellで以下を実行します。`git checkout -f` は、リポジトリで管理している `.gitignore` と `conf` をリポジトリ版に置き換えます。既存のconf設定を残す必要がある場合は、先に退避してください。
 
    ```powershell
-   $GrafanaHome = 'C:\Grafana'
-   $ConfigRepo = Join-Path $GrafanaHome 'grafana-conf'
-   $RepoUrl = 'https://github.com/amatsu4510/graphana.git'
-   git clone $RepoUrl $ConfigRepo
+   Set-Location 'C:\Grafana'
+   git init
+   git remote add origin 'https://github.com/amatsu4510/graphana.git'
+   git fetch origin
+   git checkout -f -B main origin/main
    ```
 
-   clone後は次の構成になります。
-
-   ```text
-   C:\Grafana\
-   ├─ bin\                 # ダウンロードしたGrafana本体
-   ├─ conf\                # 実行時に使う設定
-   └─ grafana-conf\        # Git cloneした開発用リポジトリ
-      └─ conf\             # Git管理する設定とCSVサンプル
-   ```
-
-4. cloneしたリポジトリの `conf` をGrafanaの展開先にコピーします。
+4. 展開先の `conf` がGit管理されるようになったら、起動BATを実行します。設定ファイルのコピーは不要です。
 
    ```powershell
-   Copy-Item -Path (Join-Path $ConfigRepo 'conf') -Destination $GrafanaHome -Recurse -Force
+   & 'C:\Grafana\conf\start-grafana.bat'
    ```
 
-5. Grafana本体側にコピーされた起動BATを実行し、ブラウザーで `http://localhost:3000` を開きます。
+5. ブラウザーで `http://localhost:3000` を開き、**Dashboards > CSV > CSV Sample Switcher** からCSVを選択します。プラグインが未導入の場合、初回起動時にダウンロードするためインターネット接続が必要です。
 
-   ```powershell
-   & (Join-Path $GrafanaHome 'conf\start-grafana.bat')
-   ```
-
-   **Dashboards > CSV > CSV Sample Switcher** を開くと、CSVファイルを選択できます。プラグインが未導入の場合、初回起動時にダウンロードするためインターネット接続が必要です。
-
-設定を変更した場合は、Git管理する `grafana-conf\conf` を編集し、Grafana本体側の `conf` に再コピーしてください。Gitの操作（`git status`、`git commit`、`git push origin main`）は `C:\Grafana\grafana-conf` で行います。
+以降は `C:\Grafana` がGitリポジトリのルートです。設定を変更したら、その場で `git status`、`git commit`、`git push origin main` を実行できます。更新を取り込む場合は `git pull --ff-only` を実行してください。
 
 ## Grafanaの起動
 
