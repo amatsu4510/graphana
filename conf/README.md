@@ -2,6 +2,33 @@
 
 このフォルダーには、Grafanaの設定と5種類のローカルCSVサンプルがあります。Grafanaは既定のポート `http://localhost:3000` で起動し、CSVファイルは別のHTTPサーバーを介さずにディスクから直接読み込みます。
 
+## ダウンロードから起動まで（Windows）
+
+1. [Grafanaのダウンロードページ](https://grafana.com/grafana/download)からWindows用ZIPをダウンロードします。この設定はGrafana `13.4.1` で確認しています。
+2. ZIPを展開します。以降の例では、Grafanaの展開先を `C:\Grafana` とします。
+3. この設定リポジトリをGrafana本体とは別の場所にcloneします。`$RepoUrl` は、このリポジトリを公開したGitリモートURLに置き換えてください。
+
+   ```powershell
+   $GrafanaHome = 'C:\Grafana'
+   $ConfigRepo = 'C:\grafana-conf'
+   $RepoUrl = 'https://github.com/<owner>/<repository>.git'
+   git clone $RepoUrl $ConfigRepo
+   ```
+
+4. cloneした `conf` をGrafanaの展開先にコピーします。
+
+   ```powershell
+   Copy-Item -Path (Join-Path $ConfigRepo 'conf') -Destination $GrafanaHome -Recurse -Force
+   ```
+
+5. 起動BATを実行し、ブラウザーで `http://localhost:3000` を開きます。
+
+   ```powershell
+   & (Join-Path $GrafanaHome 'conf\start-grafana.bat')
+   ```
+
+   **Dashboards > CSV > CSV Sample Switcher** を開くと、CSVファイルを選択できます。プラグインが未導入の場合、初回起動時にダウンロードするためインターネット接続が必要です。
+
 ## Grafanaの起動
 
 [`start-grafana.bat`](./start-grafana.bat) を実行してください。`GRAFANA_CSV_DIR` にこのフォルダー内の `csv` ディレクトリを設定し、Grafanaのインストール先をホームパスとして起動します。
